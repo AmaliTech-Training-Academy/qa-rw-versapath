@@ -1,0 +1,65 @@
+login:
+  fail:
+    - desc: No email or password provided
+      request:
+        email: ""
+        password: ""
+      expected:
+        message: Email is required
+    - desc: No password provided
+      request:
+        email: ${LEARNER_EMAIL}
+        password: ""
+      expected:
+        message: Password is required
+    - desc: No email provided
+      request:
+        email: ""
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Email is required
+    - desc: Invalid email
+      request:
+        email: invalid_email
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Email and password do not match any user in this service
+    - desc: Invalid password
+      request:
+        email: ${LEARNER_EMAIL}
+        password: invalid_pass
+      expected:
+        message: Email and password do not match any user in this service
+    - desc: Inactive user
+      request:
+        email: ${INACTIVE_LEARNER_EMAIL}
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Sorry, this user is inactive
+        
+  success:
+    - desc: admin
+      request:
+        email: ${ADMIN_EMAIL}
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Welcome admin
+    - desc: manager
+      request:
+        email: ${MANAGER_EMAIL}
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Welcome manager
+    - desc: mentor
+      request:
+        email: ${MENTOR_EMAIL}
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Welcome mentor
+    - desc: learner
+      request:
+        email: ${LEARNER_EMAIL}
+        password: ${ANY_USER_PASS}
+      expected:
+        message: Welcome learner
+        

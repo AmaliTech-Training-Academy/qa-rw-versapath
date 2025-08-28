@@ -1,0 +1,110 @@
+users:
+  # Active admin
+  - id: ${ADMIN_ID}
+    email: ${ADMIN_EMAIL}
+    name: Admin User
+    username: admin
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${ADMIN_ROLE_ID}
+    status: ACTIVE
+  # Second active admin
+  - id: ${ADMIN2_ID}
+    email: ${ADMIN2_EMAIL}
+    name: Admin II User
+    username: admin2
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${ADMIN_ROLE_ID}
+    status: ACTIVE
+  # Inactive admin
+  - id: ${INACTIVE_ADMIN_ID}
+    email: ${INACTIVE_ADMIN_EMAIL}
+    name: Inactive Admin
+    username: inactive_admin
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${ADMIN_ROLE_ID}
+    status: INACTIVE
+
+  # Active manager
+  - id: ${MANAGER_ID}
+    email: ${MANAGER_EMAIL}
+    name: Manager User
+    username: manager
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MANAGER_ROLE_ID}
+    status: ACTIVE
+  # Second active manager
+  - id: ${MANAGER2_ID}
+    email: ${MANAGER2_EMAIL}
+    name: Manager II User
+    username: manager2
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MANAGER_ROLE_ID}
+    status: ACTIVE
+  # Inactive manager
+  - id: ${INACTIVE_MANAGER_ID}
+    email: ${INACTIVE_MANAGER_EMAIL}
+    name: Inactive Manager
+    username: inactive_manager
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MANAGER_ROLE_ID}
+    status: INACTIVE
+
+  # Active mentor
+  - id: ${MENTOR_ID}
+    email: ${MENTOR_EMAIL}
+    name: Mentor User
+    username: mentor
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MENTOR_ROLE_ID}
+    status: ACTIVE
+  # Second active mentor
+  - id: ${MENTOR2_ID}
+    email: ${MENTOR2_EMAIL}
+    name: Mentor II User
+    username: mentor2
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MENTOR_ROLE_ID}
+    status: ACTIVE
+  # Inactive mentor
+  - id: ${INACTIVE_MENTOR_ID}
+    email: ${INACTIVE_MENTOR_EMAIL}
+    name: Inactive Mentor
+    username: inactive_mentor
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${MENTOR_ROLE_ID}
+    status: INACTIVE
+
+  # Active learner
+  - id: ${LEARNER_ID}
+    email: ${LEARNER_EMAIL}
+    name: Learner User
+    username: learner
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${LEARNER_ROLE_ID}
+    status: ACTIVE
+  # Second active learner
+  - id: ${LEARNER2_ID}
+    email: ${LEARNER2_EMAIL}
+    name: Learner II User
+    username: learner2
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${LEARNER_ROLE_ID}
+    status: ACTIVE
+  # Inactive learner
+  - id: ${INACTIVE_LEARNER_ID}
+    email: ${INACTIVE_LEARNER_EMAIL}
+    name: Inactive Learner
+    username: inactive_learner
+    password: ${ANY_USER_HASHED_PASS}
+    role: ${LEARNER_ROLE_ID}
+    status: INACTIVE
+
+roles:
+  - id: ${ADMIN_ROLE_ID}
+    name: ADMIN
+  - id: ${MANAGER_ROLE_ID}
+    name: MANAGER
+  - id: ${MENTOR_ROLE_ID}
+    name: MENTOR
+  - id: ${LEARNER_ROLE_ID}
+    name: LEARNER

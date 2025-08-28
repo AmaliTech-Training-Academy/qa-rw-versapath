@@ -1,0 +1,45 @@
+name: VersaPath CI
+on:
+  pull_request:
+    branches:
+      - sprints/*
+    paths-ignore:
+      - '.github/badges/**'
+
+jobs:
+  e2e-test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running E2E tests for VersaPath"
+      - run: echo "Generating End-to-End test badges"
+      - run: echo "Archiving E2E test badges"
+      - run: echo "Archiving E2E Allure test results"
+
+  api-test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running API tests for VersaPath"
+      - run: echo "Generating API test badges"
+      - run: echo "Archiving API test badges"
+      - run: echo "Archiving API Allure test results"
+  
+  publish-badges:
+    runs-on: ubuntu-latest
+    needs:
+      - e2e-test
+      - api-test
+    steps:
+      - run: echo "Downloading archived badges"
+      - run: echo "Publishing badges to GitHub"
+      - run: echo "Badges published successfully"
+  
+  generate-and-publish-test-report:
+    runs-on: ubuntu-latest
+    needs:
+      - e2e-test
+      - api-test
+    steps:
+      - run: echo "Downloading archived allure test results"
+      - run: echo "Generating test report"
+      - run: echo "Publishing test report with GitHub Pages"
+        
