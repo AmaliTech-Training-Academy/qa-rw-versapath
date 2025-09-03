@@ -30,7 +30,7 @@ public class EndpointUtils {
 
   public static String registerUserAndGetId(String accessToken, RequestDto request, ExpectedDto expected) {
     AuthEndpoint authEndpoint = new AuthEndpoint();
-    return authEndpoint.sendInvite(accessToken, request.sendInvite(), expected.getStatus())
+    return authEndpoint.inviteUser(accessToken, request.sendInvite(), expected.getStatus())
       .then()
       .body(matchesJsonSchemaInClasspath(expected.getSchema()))
       .extract()
@@ -47,8 +47,6 @@ public class EndpointUtils {
         .status(201)
         .build()
       );
-    return JwtUtils.generateValidRegInvite(
-      new RegInviteClaimsDto(id, request.getEmail(), request.getRoleId())
-    );
+    return JwtUtils.generateValidRegInvite(request.inviteClaims(id));
   }
 }

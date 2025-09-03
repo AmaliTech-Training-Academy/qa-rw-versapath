@@ -15,11 +15,4 @@ public class ResponseSpecs {
       .expectContentType("application/json")
       .build();
   }
-
-  public static ResponseSpecification authSpec(int statusCode) {
-    return new ResponseSpecBuilder()
-      .addResponseSpecification(defaultSpec(statusCode))
-      .expectCookie("token")
-      .build();
-  }
 }

@@ -67,17 +67,17 @@ public class AcceptInviteTests extends AuthBaseTest {
   void verifyAcceptInviteFailsGivenExpiredInvite(RequestDto inviteReq, RequestDto request, ExpectedDto expected) {
     // Register user and get user ID
     String id = EndpointUtils.registerUserAndGetId(JwtUtils.generateValidAccessToken("admin"),
-                                                   inviteReq,
-                                                   ExpectedDto.builder()
-                                                     .schema("api/schemas/auth/registration/registered.json")
-                                                     .status(201)
-                                                     .build()
+      inviteReq,
+      ExpectedDto.builder()
+        .schema("api/schemas/auth/registration/registered.json")
+        .status(201)
+        .build()
     );
     // Now, let's generate an expired registration invite
     String invite = JwtUtils.generateRegInvite(inviteReq.inviteClaims(id),
-                                               Envs.JWT_REG_INVITE_SECRET,
-                                               TimeUtils.past15Min(),
-                                               TimeUtils.earlier(100L)
+      Envs.JWT_REG_INVITE_SECRET,
+      TimeUtils.past15Min(),
+      TimeUtils.earlier(100L)
     );
     // Now, attempt to complete registration
     compareUserListToEnsureNoUserWasRegistered(() -> authEndpoint

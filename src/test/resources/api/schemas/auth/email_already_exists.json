@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "success",
+    "message",
+    "errors"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "message": {
+      "type": "string",
+      "enum": [
+        "User already exists"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "User with email inactive_learner@versapath.ai already exists"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

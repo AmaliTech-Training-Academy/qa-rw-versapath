@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 @Slf4j
@@ -34,6 +35,8 @@ public abstract class DbYamlSeeder {
   }
 
   private void registerSource(String url, String user, String pwd) {
+    if (Objects.isNull(registry))
+      registry = new ConcurrentHashMap<>();
     if (!registry.containsKey(getClass()))
       registry.put(getClass(), new HikariDataSource(getConfig(url, user, pwd)));
   }
@@ -44,10 +47,13 @@ public abstract class DbYamlSeeder {
 
   public void disconnect() {
     HikariDataSource source = registry.get(getClass());
-    if (Objects.nonNull(source) && source.isRunning()) {
+    if (Objects.nonNull(source) && source.isRunning())
       source.close();
-      registry.remove(getClass());
-    }
+  }
+
+  public void cleanup() {
+    disconnect();
+    registry.remove(getClass());
   }
 
   protected static void initiateConnectionWithDatabaseLog() {

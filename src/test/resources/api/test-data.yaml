@@ -3,49 +3,49 @@ rbac: # Role Base Access Control
     - request:
         roleName: manager
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: mentor
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: learner
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
   manager:
     - request:
         roleName: admin
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: mentor
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: learner
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
   learner:
     - request:
         roleName: admin
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: manager
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
     - request:
         roleName: mentor
       expected:
-        status: 401
+        status: 403
         schema: api/schemas/access_denied.json
 
 login:
@@ -98,9 +98,9 @@ login:
       expected:
         status: 401
         schema: api/schemas/auth/unauthorized.json
-    - desc: inactive developer user
+    - desc: inactive learner user
       request:
-        email: ${INACTIVE_DEVELOPER_EMAIL}
+        email: ${INACTIVE_LEARNER_EMAIL}
         password: ${ANY_USER_PASS}
       expected:
         status: 401
@@ -126,25 +126,24 @@ registration:
         roleId: ${LEARNER_ROLE_ID}
       expected:
         status: 201
-        roleName: LEARNER
         schema: api/schemas/auth/registered.json
     - request:
         roleId: ${MANAGER_ROLE_ID}
       expected:
         status: 201
-        roleName: MANAGER
         schema: api/schemas/auth/registered.json
     - request:
         roleId: ${MENTOR_ROLE_ID}
       expected:
         status: 201
-        roleName: MENTOR
         schema: api/schemas/auth/registered.json
 
   acceptInvite:
     - desc: MENTOR
       request:
-        fullName: TestUser Mentor
+        username: test_manager
+        firstname: Test
+        lastname: Mentor
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
@@ -152,7 +151,9 @@ registration:
         schema: api/schemas/auth/invite_accepted.json
     - desc: MANAGER
       request:
-        fullName: TestUser Manager
+        username: test_mentor
+        firstname: Test
+        lastname: Manager
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
@@ -160,7 +161,9 @@ registration:
         schema: api/schemas/auth/invite_accepted.json
     - desc: LEARNER
       request:
-        fullName: TestUser Learner
+        username: test_learner
+        firstname: Test
+        lastname: Learner
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
@@ -168,66 +171,58 @@ registration:
         schema: api/schemas/auth/invite_accepted.json
 
   acceptInviteForChangedUser:
-    - desc: already confirmed mentor
+    - desc: already confirmed (mentor)
       claims:
-        id: ${MENTOR2_ID}
-        email: ${MENTOR2_EMAIL}
-        roleId: ${MENTOR_ROLE_ID}
+        id: ${MENTOR_ID}
+        email: ${MENTOR_EMAIL}
       request:
-        fullName: Already confirmed TestMentor
+        username: test_mentor
+        firstname: Test
+        lastname: Confirmed Mentor
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
-        status: 403
-        schema: api/schemas/auth/invalid_invite.json
-    - desc: already confirmed manager
+        status: 400
+        schema: api/schemas/unprocessable.json
+    - desc: already inactive (manager)
       claims:
         id: ${MANAGER2_ID}
         email: ${MANAGER2_EMAIL}
-        roleId: ${MANAGER_ROLE_ID}
       request:
-        fullName: Already confirmed TestManager
+        username: test_manager
+        firstname: Test
+        lastname: Inactive Manager
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
-        status: 403
-        schema: api/schemas/auth/invalid_invite.json
-    - desc: already confirmed learner
-      claims:
-        id: ${LEARNER2_ID}
-        email: ${LEARNER2_EMAIL}
-        roleId: ${LEARNER_ROLE_ID}
-      request:
-        fullName: Already confirmed TestLearner
-        password: ${ANY_USER_PASS}
-        confirmPassword: ${ANY_USER_PASS}
-      expected:
-        status: 403
-        schema: api/schemas/auth/invalid_invite.json
-    - desc: already deleted user
+        status: 400
+        schema: api/schemas/unprocessable.json
+    - desc: already deleted
       claims:
         id: 3626e000-ba11-11dc-3409-b21b07263409
-        email: deleted_user_email@example.com
-        roleId: ${LEARNER_ROLE_ID}
+        email: deleted_user_email@versapath.ai
       request:
-        fullName: Deleted TestUser
+        username: test_deleted_user
+        firstname: Test
+        lastname: Deleted User
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
-        status: 403
-        schema: api/schemas/auth/invalid_invite.json
-    - desc: user registered with learner role but later changed to managerial
+        status: 400
+        schema: api/schemas/unprocessable.json
+    - desc: registered with one email but later changed to another
       claims:
-        id: ${INACTIVE_MANAGER_ID}
-        email: ${INACTIVE_MANAGER_EMAIL}
-        roleId: ${LEARNER_ROLE_ID}
+        id: ${INACTIVE_LEARNER_ID}
+        email: inactive_learner_email_changed@versapath.ai
       request:
-        fullName: RegisteredAsLearner UpgradedToManagerial
+        username: test_inactive_email_changed
+        firstname: Test
+        lastname: Inactive Learner
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
-        status: 403
-        schema: api/schemas/auth/invalid_invite.json
+        status: 400
+        schema: api/schemas/unprocessable.json
 
   validateSendInvite:
     - desc: email already exists
@@ -235,113 +230,166 @@ registration:
         email: ${LEARNER2_EMAIL}
         roleId: ${LEARNER_ROLE_ID}
       expected:
-        status: 403
-        schema: api/schemas/auth/unprocessable.json
+        status: 409
+        schema: api/schemas/auth/email_already_exists.json
     - desc: email already exists
       request:
         email: ${INACTIVE_LEARNER_EMAIL}
         roleId: ${LEARNER_ROLE_ID}
       expected:
-        status: 403
-        schema: api/schemas/auth/unprocessable.json
+        status: 409
+        schema: api/schemas/auth/email_already_exists.json
     - desc: invalid email
       request:
         email: testuser17@example
         roleId: ${LEARNER_ROLE_ID}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: invalid roleId
       request:
         email: testuser17@example.com
-        roleId: wrong-role-id-3215
+        roleId: 7f2e9b8a-1c4d-4d6f-8b2a-9e3f7c5d2a1b
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: missing field - email
       request:
         roleId: ${LEARNER_ROLE_ID}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: missing field - roleId
       request:
         email: testuser17@example.com
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
 
   validateAcceptInvite:
-    - desc: missing field - fullName
+    - desc: missing field - username
       request:
+        firstname: Example
+        lastname: Test User
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
+    - desc: missing field - firstname
+      request:
+        username: example_test_user
+        lastname: Test User
+        password: ${ANY_USER_PASS}
+        confirmPassword: ${ANY_USER_PASS}
+      expected:
+        status: 400
+        schema: api/schemas/unprocessable.json
+    - desc: missing field - lastname
+      request:
+        username: example_test_user
+        firstname: Example
+        password: ${ANY_USER_PASS}
+        confirmPassword: ${ANY_USER_PASS}
+      expected:
+        status: 400
+        schema: api/schemas/unprocessable.json
     - desc: missing field - password
       request:
-        fullName: testUser WithNoPass
+        username: example_test_user
+        firstname: Example
+        lastname: Test User
         confirmPassword: ${ANY_USER_PASS}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: missing field - confirmPassword
       request:
-        fullName: User WithoutConfirmPass
+        username: example_test_user
+        firstname: Example
+        lastname: Test User
         password: ${ANY_USER_PASS}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: invalid password - mismatch confirmPassword
       request:
-        fullName: User WithMismatchedPass
+        username: example_test_user
+        firstname: Example
+        lastname: Test User
         password: ${ANY_USER_PASS}
         confirmPassword: mismatched-passwords
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
-    - desc: invalid fullName - non-alpha chars
+        schema: api/schemas/unprocessable.json
+    - desc: invalid firstname - non-alpha chars
       request:
-        fullName: User @ James
+        username: example_test_user
+        firstname: Example@
+        lastname: Test User
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
-    - desc: invalid fullName - empty
+        schema: api/schemas/unprocessable.json
+    - desc: invalid firstname - empty
       request:
-        fullName: ""
+        username: example_test_user
+        firstname: ""
+        lastname: Test User
+        password: ${ANY_USER_PASS}
+        confirmPassword: ${ANY_USER_PASS}
+    - desc: invalid lastname - non-alpha chars
+      request:
+        username: example_test_user
+        firstname: Example
+        lastname: Test@User
         password: ${ANY_USER_PASS}
         confirmPassword: ${ANY_USER_PASS}
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
+    - desc: invalid lastname - empty
+      request:
+        username: example_test_user
+        firstname: Example
+        lastname: ""
+        password: ${ANY_USER_PASS}
+        confirmPassword: ${ANY_USER_PASS}
+      expected:
+        status: 400
+        schema: api/schemas/unprocessable.json
     - desc: invalid password - short (< 8 chars)
       request:
-        fullName: Example TestUser
+        username: example_test_user
+        firstname: Example
+        lastname: Test User
         password: u8
         confirmPassword: u8
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
     - desc: invalid password - too long (> 24 chars)
       request:
-        fullName: Example TestUser
+        username: example_test_user
+        firstname: Example
+        lastname: Test User
         password: u8A_jsoaeiowauldskjafoewiuriwoalkfsht392738284dsfaksjdyou
         confirmPassword: u8A_jsoaeiowauldskjafoewiuriwoalkfsht392738284dsfaksjdyou
       expected:
         status: 400
-        schema: api/schemas/auth/unprocessable.json
+        schema: api/schemas/unprocessable.json
 
   validateExpiredInvite:
     request:
-      fullName: Anonymous TestUser
+      username: expired_invite_user
+      firstname: Anonymous
+      lastname: Expired Invite
       password: ${ANY_USER_PASS}
       confirmPassword: ${ANY_USER_PASS}
     expected:
       status: 400
-      schema: api/schemas/auth/invalid_invite.json
+      schema: api/schemas/unprocessable.json
 
 passwordReset:
   forgot:

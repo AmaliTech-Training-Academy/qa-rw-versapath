@@ -1,10 +1,10 @@
 package com.api.specs;
 
-import com.util.TimeUtils;
+import com.util.Envs;
+import com.util.allure.AllureTimingFilter;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
-import io.restassured.http.Cookie;
 import io.restassured.specification.RequestSpecification;
 
 import lombok.AccessLevel;
@@ -15,22 +15,18 @@ public class RequestSpecs {
 
   public static RequestSpecification defaultSpec() {
     return new RequestSpecBuilder()
+      .setBaseUri(Envs.API_BASE_URI)
+      .setBasePath("/api/v1")
       .setContentType("application/json")
       .log(LogDetail.ALL)
+      .addFilter(new AllureTimingFilter())
       .build();
   }
 
   public static RequestSpecification withAuthSpec(String token) {
-    Cookie signedCookie = new Cookie.Builder("token", token)
-      .setPath("/")
-      .setSecured(true)
-      .setHttpOnly(true)
-      .setExpiryDate(TimeUtils.next15Min())
-      .build();
-
     return new RequestSpecBuilder()
       .addRequestSpecification(defaultSpec())
-      .addCookie(signedCookie)
+      .addHeader("Authorization", "Bearer " + token)
       .build();
   }
 }

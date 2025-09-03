@@ -22,17 +22,18 @@ public final class UserServiceYamlSeeder extends DbYamlSeeder {
     initiateConnectionWithDatabaseLog();
 
     try {
-      String sql = "INSERT INTO users (id, email, username, full_name, status, role, password) "
-        + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+      String sql = "INSERT INTO users (id, email, username, full_name, last_name, status, role_id, password) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
       try (PreparedStatement preparedStatement = conn().prepareStatement(sql)) {
         for (UserSeedDto user : getSeeds().users()) {
           preparedStatement.setObject(1, UUID.fromString(user.id()));
           preparedStatement.setString(2, user.email());
           preparedStatement.setString(3, user.username());
-          preparedStatement.setString(4, user.name());
-          preparedStatement.setString(5, user.status());
-          preparedStatement.setObject(6, UUID.fromString(user.role()));
-          preparedStatement.setString(7, user.password());
+          preparedStatement.setString(4, user.firstname());
+          preparedStatement.setString(5, user.lastname());
+          preparedStatement.setString(6, user.status());
+          preparedStatement.setObject(7, UUID.fromString(user.roleId()));
+          preparedStatement.setString(8, user.password());
           preparedStatement.executeUpdate();
         }
       }
@@ -47,11 +48,12 @@ public final class UserServiceYamlSeeder extends DbYamlSeeder {
     initiateConnectionWithDatabaseLog();
 
     try {
-      String sql = "INSERT INTO roles (id, roleName) VALUES (?, ?)";
+      String sql = "INSERT INTO roles (id, role_name, description) VALUES (?, ?, ?)";
       try (PreparedStatement preparedStatement = conn().prepareStatement(sql)) {
         for (RoleSeedDto role : getSeeds().roles()) {
           preparedStatement.setObject(1, UUID.fromString(role.id()));
           preparedStatement.setString(2, role.name());
+          preparedStatement.setString(3, role.description());
           preparedStatement.executeUpdate();
         }
       }
@@ -65,6 +67,23 @@ public final class UserServiceYamlSeeder extends DbYamlSeeder {
     purge();
     seedRoles();
     seedUsers();
+  }
+
+  public void addUnconfirmedUser(String email, String roleId) {
+    log.info("Adding unconfirmed user~[<email={} & roleId={}>]..", email, roleId);
+    initiateConnectionWithDatabaseLog();
+    try {
+      String sql = "INSERT INTO users (email, role_id, status) VALUES (?, ?, ?)";
+      try (PreparedStatement preparedStatement = conn().prepareStatement(sql)) {
+        preparedStatement.setString(1, email);
+        preparedStatement.setString(2, roleId);
+        preparedStatement.setString(3, "PENDING");
+        preparedStatement.executeUpdate();
+      }
+      log.info("✅ Unconfirmed user~{} successfully seed.", email);
+    } catch (Exception e) {
+      log.error("Unable to seed unconfirmed users~{}: {}", email, e.getMessage());
+    }
   }
 
   public void resetUsers() {
@@ -105,28 +124,14 @@ public final class UserServiceYamlSeeder extends DbYamlSeeder {
     }
   }
 
-  public void resetSessions() {
-    log.info("Starting sessions reset job...");
-    initiateConnectionWithDatabaseLog();
-
-    try (PreparedStatement statement = conn().prepareStatement("DELETE FROM sessions")) {
-        statement.execute();
-        log.info("✅ Sessions reset successfully.");
-    } catch (Exception e) {
-      log.error("Sessions reset job failed: {}", e.getMessage());
-      throw new RuntimeException(e.getMessage());
-    }
-  }
-
   public void purge() {
     log.info("Starting purge job...");
     initiateConnectionWithDatabaseLog();
 
     try {
       List<Map<String, String>> queries = List.of(
-        Map.of("roles", "DELETE FROM roles WHERE"),
-        Map.of("sessions", "DELETE FROM sessions WHERE"),
-        Map.of("users", "DELETE FROM users WHERE")
+        Map.of("users", "DELETE FROM users"),
+        Map.of("roles", "DELETE FROM roles")
       );
       queries.forEach(query -> query
         .forEach((key, value) -> {

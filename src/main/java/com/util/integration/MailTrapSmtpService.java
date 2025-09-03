@@ -13,18 +13,13 @@ import com.mashape.unirest.http.JsonNode;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
 import org.json.JSONArray;
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
 
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 @Slf4j
-public final class MailTrapSmtpService {
+public final class MailTrapSmtpService extends EmailService {
 
   private static final String baseUri = FormatUtils.f(
     "{}/api/accounts/{}/inboxes/{}",
@@ -55,7 +50,7 @@ public final class MailTrapSmtpService {
       } catch (UnirestException e) {
         throw new RuntimeException(e);
       }
-    }, 3, 100);
+    }, 3, 300);
   }
 
   public static String getMessageContent(long messageId) {
@@ -74,35 +69,11 @@ public final class MailTrapSmtpService {
       } catch (UnirestException e) {
         throw new RuntimeException(e);
       }
-    }, 3, 100);
-  }
-
-  public static Map<String, String> extractParts(String html) {
-    Document doc = Jsoup.parse(html);
-    Element link = doc.selectFirst("a[name=registration-invite]");
-
-    if (Objects.isNull(link))
-      throw new RuntimeException("Unable to find element with invite");
-
-    Pattern pattern = Pattern.compile(
-      "(https?://[^\\s\"'>?]+)\\?invite=([^&]+)&email=([^&\\s\"'>]+)",
-      Pattern.CASE_INSENSITIVE
-    );
-    Matcher m = pattern.matcher(link.attr("href"));
-
-    if (!m.find())
-      throw new RuntimeException("Unable to parse invitation link");
-
-    Map<String, String> result = new HashMap<>();
-    result.put("uri", m.group(1));
-    result.put("invite", m.group(2));
-    result.put("email", m.group(3));
-
-    return result;
+    }, 3, 300);
   }
 
   public static List<Long> getMessageIds() {
-    log.info("⌛ Retrieving existing email ids..");
+    log.info("⌛ Retrieving existing emails..");
     return RetryUtils.withRetry(() -> {
       try {
         HttpResponse<JsonNode> response = Unirest.get(baseUri + "/messages")
@@ -121,11 +92,11 @@ public final class MailTrapSmtpService {
           .map(obj -> obj.getLong("id"))
           .toList();
 
-        log.info("✅ Email ids retrieved");
+        log.info("✅ Emails retrieved");
         return ids;
       } catch (UnirestException e) {
         throw new RuntimeException(e);
       }
-    }, 3, 500);
+    }, 3, 300);
   }
 }

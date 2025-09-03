@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["success", "message"],
+  "properties": {
+    "success": { "type": "boolean", "enum": [false] },
+    "message": { "type": "string", "enum": ["Authentication required"] },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["Please provide valid authentication credentials"] }
+    }
+  },
+  "additionalProperties": false
+}

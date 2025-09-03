@@ -4,7 +4,39 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="70844b9b-d660-4994-91f6-12694a4deb27" name="Changes" comment="" />
+    <list default="true" id="70844b9b-d660-4994-91f6-12694a4deb27" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/test/resources/api/schemas/unprocessable.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dictionaries/project.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/dto/ExpectedDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/dto/ExpectedDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/dto/RequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/dto/RequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/AuthClaimsDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/AuthClaimsDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/register/RegInviteClaimsDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/register/RegInviteClaimsDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/register/RegisteredUserResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/dto/auth/register/RegisteredUserResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/endpoint/AuthEndpoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/endpoint/AuthEndpoint.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/specs/RequestSpecs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/specs/RequestSpecs.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/api/specs/ResponseSpecs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/api/specs/ResponseSpecs.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/seeder/DbYamlSeeder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/seeder/DbYamlSeeder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/seeder/UserServiceYamlSeeder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/seeder/UserServiceYamlSeeder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/seeder/dto/RoleSeedDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/seeder/dto/RoleSeedDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/seeder/dto/UserSeedDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/seeder/dto/UserSeedDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/util/EndpointUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/util/EndpointUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/util/JwtUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/util/JwtUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/util/integration/MailTrapSmtpService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/util/integration/MailTrapSmtpService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/seeds.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/seeds.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/providers/BaseDataProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/providers/BaseDataProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/tests/auth/AuthBaseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/tests/auth/AuthBaseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/tests/auth/registration/AcceptInviteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/tests/auth/registration/AcceptInviteTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/api/tests/auth/registration/SendInviteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/api/tests/auth/registration/SendInviteTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/access-denied.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/api/schemas/access_denied.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/invalid_invite.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/invite_accepted.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/invite_accepted.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/registered.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/registered.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/unauthorized.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/api/schemas/unauthorized.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/schemas/auth/unprocessable.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/api/test-data.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/api/test-data.yaml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -21,6 +53,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sntakirutimana72&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:AmaliTech-Training-Academy/qa-rw-versapath.git&quot;,
+    &quot;accountId&quot;: &quot;36a4167b-bdcd-4d85-9c66-3e9925da882c&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
 }</component>
@@ -32,42 +76,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.MailTrapSmtpService.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHELLCHECK.PATH": "/home/stevie/.local/share/JetBrains/IdeaIC2025.1/Shell Script/shellcheck",
-    "TestNG.api.tests.executor": "Run",
-    "git-widget-placeholder": "sprints/1",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/stevie/Projects/Amalitech/versapath-qa-rw/tmp",
-    "settings.editor.selected.configurable": "editor.preferences.fonts.default"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.EtherealEmailService.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MailTrapSmtpService.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;/home/stevie/.local/share/JetBrains/IdeaIC2025.1/Shell Script/shellcheck&quot;,
+    &quot;TestNG.AcceptInviteTests.verifyAcceptInviteWhenUserHasBeenChanged.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.SendInviteTests.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.SendInviteTests.verifyAdminCanRegisterUser.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.SendInviteTests.verifyInvitesAreBeingSent.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.SendInviteTests.verifyOnlyAdminCanSendInvite.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.SendInviteTests.verifyRegistrationIsValidated.executor&quot;: &quot;Run&quot;,
+    &quot;TestNG.api.tests.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;sprints/1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/stevie/Projects/Amalitech/versapath-qa-rw/src/main/resources&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.fonts.default&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources" />
+      <recent name="$PROJECT_DIR$/src/main/java/com/e2e/dto" />
       <recent name="$PROJECT_DIR$/tmp" />
       <recent name="$PROJECT_DIR$/src/main/java/com/util" />
       <recent name="$PROJECT_DIR$/src/main/java/com/api/dto" />
-      <recent name="$PROJECT_DIR$/src/test/java/api/providers" />
-      <recent name="$PROJECT_DIR$/src/test/java/api/tests" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/test/resources/api/schemas" />
       <recent name="$PROJECT_DIR$/tmp" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.api.dto.auth.register" />
-      <recent name="api.providers" />
-      <recent name="api.allure" />
-      <recent name="e2e.allure" />
+      <recent name="com.util" />
+      <recent name="e2e.providers" />
+      <recent name="com.e2e.page" />
+      <recent name="e2e.tests.auth" />
+      <recent name="e2e.tests" />
     </key>
   </component>
-  <component name="RunManager" selected="TestNG.api.tests">
-    <configuration name="MailTrapSmtpService" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.util.integration.MailTrapSmtpService" />
+  <component name="RunManager" selected="TestNG.SendInviteTests.verifyOnlyAdminCanSendInvite">
+    <configuration name="EtherealEmailService" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.util.integration.EtherealEmailService" />
       <module name="versapath-qa-rw" />
       <extension name="coverage">
         <pattern>
@@ -90,16 +143,72 @@
       <option name="filePath" />
       <method v="2" />
     </configuration>
-    <configuration name="api.tests" type="TestNG" temporary="true" nameIsGenerated="true">
+    <configuration name="AcceptInviteTests.verifyAcceptInviteWhenUserHasBeenChanged" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="versapath-qa-rw" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="api.tests.*" />
+          <option name="PATTERN" value="api.tests.auth.registration.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="api.tests" />
-      <option name="TEST_OBJECT" value="PACKAGE" />
+      <option name="PACKAGE_NAME" value="api.tests.auth.registration" />
+      <option name="MAIN_CLASS_NAME" value="api.tests.auth.registration.AcceptInviteTests" />
+      <option name="METHOD_NAME" value="verifyAcceptInviteWhenUserHasBeenChanged" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SendInviteTests.verifyAdminCanRegisterUser" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="versapath-qa-rw" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.tests.auth.registration.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.tests.auth.registration" />
+      <option name="MAIN_CLASS_NAME" value="api.tests.auth.registration.SendInviteTests" />
+      <option name="METHOD_NAME" value="verifyAdminCanRegisterUser" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SendInviteTests.verifyInvitesAreBeingSent" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="versapath-qa-rw" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.tests.auth.registration.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.tests.auth.registration" />
+      <option name="MAIN_CLASS_NAME" value="api.tests.auth.registration.SendInviteTests" />
+      <option name="METHOD_NAME" value="verifyInvitesAreBeingSent" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SendInviteTests.verifyOnlyAdminCanSendInvite" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="versapath-qa-rw" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="api.tests.auth.registration.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="api.tests.auth.registration" />
+      <option name="MAIN_CLASS_NAME" value="api.tests.auth.registration.SendInviteTests" />
+      <option name="METHOD_NAME" value="verifyOnlyAdminCanSendInvite" />
+      <option name="TEST_OBJECT" value="METHOD" />
       <properties />
       <listeners />
       <method v="2">
@@ -108,8 +217,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="TestNG.api.tests" />
-        <item itemvalue="Application.MailTrapSmtpService" />
+        <item itemvalue="TestNG.SendInviteTests.verifyOnlyAdminCanSendInvite" />
+        <item itemvalue="TestNG.SendInviteTests.verifyInvitesAreBeingSent" />
+        <item itemvalue="Application.EtherealEmailService" />
+        <item itemvalue="TestNG.SendInviteTests.verifyAdminCanRegisterUser" />
+        <item itemvalue="TestNG.AcceptInviteTests.verifyAcceptInviteWhenUserHasBeenChanged" />
       </list>
     </recent_temporary>
   </component>

@@ -5,7 +5,6 @@ import com.api.dto.auth.register.RegInviteClaimsDto;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import lombok.AccessLevel;
@@ -18,13 +17,14 @@ import java.util.Date;
 public final class JwtUtils {
 
   private static Key key(String jwtSecret) {
-    return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+    return Keys.hmacShaKeyFor(jwtSecret.getBytes());
   }
 
   public static String generateAccessToken(AuthClaimsDto claims, String secret, Date issuedAt, Date expiredAt) {
     return Jwts.builder()
       .subject(claims.id())
       .claims(claims.otherClaims())
+      .claim("type", "ACCESS")
       .issuedAt(issuedAt)
       .expiration(expiredAt)
       .signWith(key(secret))
@@ -42,8 +42,7 @@ public final class JwtUtils {
   public static String generateRegInvite(RegInviteClaimsDto claims, String secret, Date issuedAt, Date expiredAt) {
     return Jwts.builder()
       .subject(claims.id())
-      .claim("email", claims.email())
-      .claim("roleId", claims.roleId())
+      .claims(claims.others())
       .issuedAt(issuedAt)
       .expiration(expiredAt)
       .signWith(Keys.hmacShaKeyFor(secret.getBytes()), Jwts.SIG.HS256)
@@ -57,25 +56,25 @@ public final class JwtUtils {
   public static String generateValidAccessToken(String role) {
     return switch (role.toLowerCase()) {
       case "admin" -> generateAccessToken(
-        new AuthClaimsDto(Envs.get("ADMIN_ID"), Envs.get("ADMIN_EMAIL"), "Admin User", "ADMIN"),
+        new AuthClaimsDto(Envs.get("ADMIN_ID"), Envs.get("ADMIN_EMAIL"), "ADMIN"),
         Envs.JWT_ACCESS_TOKEN_SECRET,
         TimeUtils.now(),
         TimeUtils.next15Min()
       );
       case "manager" -> generateAccessToken(
-        new AuthClaimsDto(Envs.get("MANAGER_ID"), Envs.get("MANAGER_EMAIL"), "Manager User", "MANAGER"),
+        new AuthClaimsDto(Envs.get("MANAGER_ID"), Envs.get("MANAGER_EMAIL"), "MANAGER"),
         Envs.JWT_ACCESS_TOKEN_SECRET,
         TimeUtils.now(),
         TimeUtils.next15Min()
       );
       case "mentor" -> generateAccessToken(
-        new AuthClaimsDto(Envs.get("MENTOR_ID"), Envs.get("MENTOR_EMAIL"), "Mentor User", "MENTOR"),
+        new AuthClaimsDto(Envs.get("MENTOR_ID"), Envs.get("MENTOR_EMAIL"), "MENTOR"),
         Envs.JWT_ACCESS_TOKEN_SECRET,
         TimeUtils.now(),
         TimeUtils.next15Min()
       );
       case "learner" -> generateAccessToken(
-        new AuthClaimsDto(Envs.get("LEARNER_ID"), Envs.get("LEARNER_EMAIL"), "Learner User", "LEARNER"),
+        new AuthClaimsDto(Envs.get("LEARNER_ID"), Envs.get("LEARNER_EMAIL"), "LEARNER"),
         Envs.JWT_ACCESS_TOKEN_SECRET,
         TimeUtils.now(),
         TimeUtils.next15Min()

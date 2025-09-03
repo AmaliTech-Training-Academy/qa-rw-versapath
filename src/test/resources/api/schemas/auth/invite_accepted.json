@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Registration Response Schema",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "enum": [true]
+    },
+    "message": {
+      "type": "string",
+      "enum": ["User registered successfullyRegistration completed successfully. You can now log in with your credentials."]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "enum": ["Registration completed successfully"]
+        },
+        "success": {
+          "type": "boolean",
+          "enum": [true]
+        },
+        "userId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "success",
+        "userId",
+        "username"
+      ]
+    }
+  },
+  "required": [
+    "success",
+    "message",
+    "data"
+  ]
+}

@@ -1,6 +1,7 @@
 package com.api.endpoint;
 
 import com.api.specs.AuthRequestSpecs;
+import com.api.specs.RequestSpecs;
 import com.api.specs.ResponseSpecs;
 
 import io.qameta.allure.Step;
@@ -13,12 +14,12 @@ import static io.restassured.RestAssured.given;
 public class AuthEndpoint {
 
   @Step("Register user and send invite")
-  public Response sendInvite(String accessToken, Map<String, Object> payload, int status) {
+  public Response inviteUser(String accessToken, Map<String, Object> payload, int status) {
     return given()
-      .spec(AuthRequestSpecs.withAuthSpec(accessToken))
+      .spec(RequestSpecs.withAuthSpec(accessToken))
       .body(payload)
       .when()
-      .post("/invite")
+      .post("/register/invite-user")
       .then()
       .spec(ResponseSpecs.defaultSpec(status))
       .extract()
@@ -28,11 +29,11 @@ public class AuthEndpoint {
   @Step("Complete registration process")
   public Response acceptInvite(String invite, Map<String, Object> payload, int status) {
     return given()
-      .spec(AuthRequestSpecs.defaultSpec())
-      .queryParam("token", invite)
+      .spec(RequestSpecs.defaultSpec())
+      .queryParam("invite", invite)
       .body(payload)
       .when()
-      .patch("/complete-registration")
+      .patch("/register/complete-registration")
       .then()
       .spec(ResponseSpecs.defaultSpec(status))
       .extract()
@@ -46,6 +47,33 @@ public class AuthEndpoint {
       .body(credentials)
       .when()
       .post("/login")
+      .then()
+      .spec(ResponseSpecs.defaultSpec(status))
+      .extract()
+      .response();
+  }
+
+  @Step("Request to reset password")
+  public Response forgotPassword(String email, int status) {
+    return given()
+      .spec(AuthRequestSpecs.defaultSpec())
+      .body(Map.of("email", email))
+      .when()
+      .post("/forgot-password")
+      .then()
+      .spec(ResponseSpecs.defaultSpec(status))
+      .extract()
+      .response();
+  }
+
+  @Step("Reset password")
+  public Response resetPassword(String resetToken, Map<String, Object> payload, int status) {
+    return given()
+      .spec(AuthRequestSpecs.defaultSpec())
+      .queryParam("reset", resetToken)
+      .body(payload)
+      .when()
+      .post("/reset-password")
       .then()
       .spec(ResponseSpecs.defaultSpec(status))
       .extract()

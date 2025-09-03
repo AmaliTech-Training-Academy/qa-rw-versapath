@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Access Denied Response Schema",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "enum": [false]
+    },
+    "message": {
+      "type": "string",
+      "enum": ["Access denied - Insufficient privileges"]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["You don't have permission to access this resource"]
+      },
+      "minItems": 1,
+      "maxItems": 1
+    }
+  },
+  "required": ["success", "message", "errors"]
+}

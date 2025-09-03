@@ -35,7 +35,6 @@ public abstract class BaseDataProvider {
           case "mentor" -> Envs.get("MENTOR_ROLE_ID");
           default -> Envs.get("LEARNER_ROLE_ID");
         })
-      .roleName(role.toUpperCase())
       .build();
   }
 

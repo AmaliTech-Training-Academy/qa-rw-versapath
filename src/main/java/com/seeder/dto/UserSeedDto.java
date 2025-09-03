@@ -3,7 +3,8 @@ package com.seeder.dto;
 public record UserSeedDto(String id,
                           String email,
                           String username,
-                          String name,
+                          String firstname,
+                          String lastname,
                           String password,
-                          String role,
+                          String roleId,
                           String status) {}

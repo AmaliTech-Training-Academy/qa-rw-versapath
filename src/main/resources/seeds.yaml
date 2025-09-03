@@ -2,109 +2,125 @@ users:
   # Active admin
   - id: ${ADMIN_ID}
     email: ${ADMIN_EMAIL}
-    name: Admin User
+    firstname: Test
+    lastname: Admin
     username: admin
     password: ${ANY_USER_HASHED_PASS}
-    role: ${ADMIN_ROLE_ID}
+    roleId: ${ADMIN_ROLE_ID}
     status: ACTIVE
   # Second active admin
   - id: ${ADMIN2_ID}
     email: ${ADMIN2_EMAIL}
-    name: Admin II User
+    firstname: Test
+    lastname: Admin
     username: admin2
     password: ${ANY_USER_HASHED_PASS}
-    role: ${ADMIN_ROLE_ID}
-    status: ACTIVE
-  # Inactive admin
+    roleId: ${ADMIN_ROLE_ID}
+    status: INACTIVE
+  # Pending admin
   - id: ${INACTIVE_ADMIN_ID}
     email: ${INACTIVE_ADMIN_EMAIL}
-    name: Inactive Admin
+    firstname: Test
+    lastname: Admin
     username: inactive_admin
     password: ${ANY_USER_HASHED_PASS}
-    role: ${ADMIN_ROLE_ID}
-    status: INACTIVE
+    roleId: ${ADMIN_ROLE_ID}
+    status: PENDING
 
   # Active manager
   - id: ${MANAGER_ID}
     email: ${MANAGER_EMAIL}
-    name: Manager User
+    firstname: Test
+    lastname: Manager
     username: manager
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MANAGER_ROLE_ID}
+    roleId: ${MANAGER_ROLE_ID}
     status: ACTIVE
   # Second active manager
   - id: ${MANAGER2_ID}
     email: ${MANAGER2_EMAIL}
-    name: Manager II User
+    firstname: Test
+    lastname: Manager
     username: manager2
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MANAGER_ROLE_ID}
-    status: ACTIVE
-  # Inactive manager
+    roleId: ${MANAGER_ROLE_ID}
+    status: INACTIVE
+  # Pending manager
   - id: ${INACTIVE_MANAGER_ID}
     email: ${INACTIVE_MANAGER_EMAIL}
-    name: Inactive Manager
+    firstname: Test
+    lastname: Manager
     username: inactive_manager
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MANAGER_ROLE_ID}
-    status: INACTIVE
+    roleId: ${MANAGER_ROLE_ID}
+    status: PENDING
 
   # Active mentor
   - id: ${MENTOR_ID}
     email: ${MENTOR_EMAIL}
-    name: Mentor User
+    firstname: Test
+    lastname: Mentor
     username: mentor
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MENTOR_ROLE_ID}
+    roleId: ${MENTOR_ROLE_ID}
     status: ACTIVE
   # Second active mentor
   - id: ${MENTOR2_ID}
     email: ${MENTOR2_EMAIL}
-    name: Mentor II User
+    firstname: Test
+    lastname: Mentor
     username: mentor2
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MENTOR_ROLE_ID}
-    status: ACTIVE
-  # Inactive mentor
+    roleId: ${MENTOR_ROLE_ID}
+    status: INACTIVE
+  # Pending mentor
   - id: ${INACTIVE_MENTOR_ID}
     email: ${INACTIVE_MENTOR_EMAIL}
-    name: Inactive Mentor
+    firstname: Test
+    lastname: Mentor
     username: inactive_mentor
     password: ${ANY_USER_HASHED_PASS}
-    role: ${MENTOR_ROLE_ID}
-    status: INACTIVE
+    roleId: ${MENTOR_ROLE_ID}
+    status: PENDING
 
   # Active learner
   - id: ${LEARNER_ID}
     email: ${LEARNER_EMAIL}
-    name: Learner User
+    firstname: Test
+    lastname: Learner
     username: learner
     password: ${ANY_USER_HASHED_PASS}
-    role: ${LEARNER_ROLE_ID}
+    roleId: ${LEARNER_ROLE_ID}
     status: ACTIVE
   # Second active learner
   - id: ${LEARNER2_ID}
     email: ${LEARNER2_EMAIL}
-    name: Learner II User
+    firstname: Test
+    lastname: Learner
     username: learner2
     password: ${ANY_USER_HASHED_PASS}
-    role: ${LEARNER_ROLE_ID}
-    status: ACTIVE
-  # Inactive learner
+    roleId: ${LEARNER_ROLE_ID}
+    status: INACTIVE
+  # Pending learner
   - id: ${INACTIVE_LEARNER_ID}
     email: ${INACTIVE_LEARNER_EMAIL}
-    name: Inactive Learner
+    firstname: Test
+    lastname: Learner
     username: inactive_learner
     password: ${ANY_USER_HASHED_PASS}
-    role: ${LEARNER_ROLE_ID}
-    status: INACTIVE
+    roleId: ${LEARNER_ROLE_ID}
+    status: PENDING
 
 roles:
   - id: ${ADMIN_ROLE_ID}
     name: ADMIN
+    description: System Administrator with full access
   - id: ${MANAGER_ROLE_ID}
     name: MANAGER
+    description: Manager with administrative privileges
   - id: ${MENTOR_ROLE_ID}
     name: MENTOR
+    description: Mentor who guides and supports learners
   - id: ${LEARNER_ROLE_ID}
     name: LEARNER
+    description: Student in the system
